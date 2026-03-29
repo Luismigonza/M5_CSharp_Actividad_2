@@ -1,0 +1,14 @@
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\bin\Debug\net10.0\SistemaDeEvaluacion.exe
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\bin\Debug\net10.0\SistemaDeEvaluacion.deps.json
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\bin\Debug\net10.0\SistemaDeEvaluacion.runtimeconfig.json
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\bin\Debug\net10.0\SistemaDeEvaluacion.dll
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\bin\Debug\net10.0\SistemaDeEvaluacion.pdb
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\SistemaDeEvaluacion.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\SistemaDeEvaluacion.AssemblyInfoInputs.cache
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\SistemaDeEvaluacion.AssemblyInfo.cs
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\SistemaDeEvaluacion.csproj.CoreCompileInputs.cache
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\SistemaDeEvaluacion.dll
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\refint\SistemaDeEvaluacion.dll
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\SistemaDeEvaluacion.pdb
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\SistemaDeEvaluacion.genruntimeconfig.cache
+C:\Users\user\RiderProjects\SistemaDeEvaluacion\obj\Debug\net10.0\ref\SistemaDeEvaluacion.dll
