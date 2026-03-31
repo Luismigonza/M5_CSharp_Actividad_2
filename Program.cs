@@ -57,8 +57,10 @@ Vuelva a ingresar una opcion: ");
             LevelHelper.AnalisisListNum();
             continue;
         case 6:
+            LevelHelper.GestionTareas();
             continue;
         case 7:
+            LevelHelper.ArreglosBusquedas();
             continue;
         case 8:
             continue;

@@ -7,9 +7,9 @@ public class LevelHelper
     {
         int num1 = 0;
         int num2 = 0;
-        
+
         Console.WriteLine("===== Calculadora de dos numeros enteros =====\n");
-        
+
         // Validar el primer numero
         while (true)
         {
@@ -27,8 +27,10 @@ Vuelva a ingresar el primer numero:
 ");
                 continue;
             }
+
             break;
         }
+
         // validar el segundo numero
         while (true)
         {
@@ -37,7 +39,7 @@ Vuelva a ingresar el primer numero:
             string inputNum2 = Console.ReadLine()!;
 
             int.TryParse(inputNum2, out num2);
-            
+
             if (!int.TryParse(inputNum2, out num2) || num2 < 0)
             {
                 Console.WriteLine(@"El segundo numero ingresado no es valido.
@@ -46,14 +48,15 @@ Vuelva a ingresar el segundo numero:
 ");
                 continue;
             }
+
             break;
         }
-        
+
         int sumNumeros = num1 + num2;
-        
+
         Console.WriteLine($"La suma de los numeros ingresados es: {sumNumeros}\n");
     }
-    
+
     // Nivel 2: Cálculo y Condicionales
     public static void CalculoNotas()
     {
@@ -147,7 +150,7 @@ Usted esta Aprobado.
 Con un promedio de: {promNotas}");
         }
     }
-    
+
     // Nivel 3: Manipulación de Cadenas
     public static void ManipulacionCadenas()
     {
@@ -165,15 +168,16 @@ Con un promedio de: {promNotas}");
 
             string.IsNullOrWhiteSpace(nom);
 
-            if (string.IsNullOrWhiteSpace(nom)|| nom is not string)
+            if (string.IsNullOrWhiteSpace(nom) || nom is not string)
             {
                 Console.WriteLine(@"El nombre ingresado no es valido.
 Vuelva a ingresar su nombre: ");
                 continue;
             }
+
             break;
         }
-        
+
         // Validar Apellido
         while (true)
         {
@@ -189,26 +193,27 @@ Vuelva a ingresar su nombre: ");
 Vuelva a ingresar su nombre: ");
                 continue;
             }
+
             break;
         }
 
         nom = nom.Trim();
         apell = apell.Trim();
-        
+
         Console.WriteLine(@$"Hola {nom} {apell}.
 Es un gusto para nosotros que estes utilizando nuestro sistema, ¡Gracias!
 ");
     }
-    
+
     // Nivel 4: Operaciones Lógicas y Control de Flujo
     public static void OperacionesLogicas()
     {
         double num1 = 0;
         double num2 = 0;
         string opcion = "";
-        
+
         Console.WriteLine("===== Calculadora Multiple =====");
-        
+
         // Validar el primer numero
         while (true)
         {
@@ -226,8 +231,10 @@ Vuelva a ingresar el primer numero:
 ");
                 continue;
             }
+
             break;
         }
+
         // validar el segundo numero
         while (true)
         {
@@ -236,7 +243,7 @@ Vuelva a ingresar el primer numero:
             string inputNum2 = Console.ReadLine()!;
 
             double.TryParse(inputNum2, out num2);
-            
+
             if (!double.TryParse(inputNum2, out num2) || num2 < 0)
             {
                 Console.WriteLine(@"El segundo numero ingresado no es valido.
@@ -245,17 +252,18 @@ Vuelva a ingresar el segundo numero:
 ");
                 continue;
             }
+
             break;
         }
 
         bool final = false;
-            
+
         while (!final)
         {
             Console.WriteLine("Ingrese la operacion que desea realizar (+, -, *, /): ");
 
             opcion = Console.ReadLine()!;
-            
+
             switch (opcion)
             {
                 case "+":
@@ -263,7 +271,7 @@ Vuelva a ingresar el segundo numero:
                     Console.WriteLine($"El resultado de la suma es: {resultadoSum}\n");
                     final = true;
                     break;
-            
+
                 case "-":
                     double resultadoRes = num1 + num2;
                     Console.WriteLine($"El resultado de la suma es: {resultadoRes}\n");
@@ -285,6 +293,7 @@ Vuelva a ingresar el segundo numero:
                         Console.WriteLine($"El resultado de la divicion es: {resultadoDiv}\n");
                         final = true;
                     }
+
                     break;
                 default:
                     Console.WriteLine("Dato invalido, Vuelva a ingresar\n");
@@ -292,26 +301,27 @@ Vuelva a ingresar el segundo numero:
                     break;
             }
         }
-
     }
-    
+
     // Nivel 5: Análisis Numérico (List<int>)
     public static void AnalisisListNum()
     {
+        List<int> numeros = new List<int> ();
+
         while (true)
         {
             int option = 0;
-            
+
             Console.WriteLine("===== Guardar y analizar numeros =====\n");
             Console.WriteLine(@"1. Ingresar numeros.
-2. Ver lista de numeros
+2. Ver Resultados
 3. Regresar al menú.");
 
-            string inputOption = Console.ReadLine();
+            string inputOption = Console.ReadLine()!;
             // Control de errores
             int.TryParse(inputOption, out option);
 
-            if (!int.TryParse(inputOption, out option) || option < 0 || option > 3)
+            if (!int.TryParse(inputOption, out option) || option < 1 || option > 3)
             {
                 Console.WriteLine(@"Opcion no valida.
 Por favor ingreselo nuevamente");
@@ -320,32 +330,173 @@ Por favor ingreselo nuevamente");
 
             switch (option)
             {
-                case 1: 
-                    var numeros = new List<int>();
+                case 1:
 
-                    int i = 5;
-                    
+                    numeros.Clear();
+
                     Console.WriteLine("----- Ingresa 5 numeros de tu preferencia -----\n");
 
-                    while (true)
+                    for (int i = 0; i < 5; i++)
                     {
-                        Console.WriteLine("#1: ");
-                        
-                        
+                        Console.WriteLine($"Numero #{i + 1}");
+
+                        string inputnum = Console.ReadLine()!;
+                        int numero;
+
+                        if (!int.TryParse(inputnum, out numero) || numero < 0) 
+                        {
+                            Console.WriteLine(@"Numero no valido.
+Vuelva a intentarlo: ");
+                            i--;
+                        }
+                        else
+                        {
+                            numeros.Add(numero);
+                        }
                     }
-                    
-                    
-                    
-                    
-                    
+
                     continue;
                 case 2:
+                    if (numeros.Count == 0)
+                    {
+                        Console.WriteLine("No hay datos ingresados,\n");
+                        continue;
+                    }
+
+                    int suma = 0;
+                    int mayor = numeros[0];
+                    int menor = numeros[0];
+
+                    foreach (int num in numeros)
+                    {
+                        suma += num;
+                        if (num < menor) menor = num;
+                        if (num > mayor) mayor = num;
+                    }
+                    Console.WriteLine($"La suma es: {suma}");
+                    Console.WriteLine($"El numero mayor es: {mayor}");
+                    Console.WriteLine($"El numero menor es: {menor}");
                     continue;
                 case 3:
-                    continue;
+                    return;
             }
 
             break;
+        }
+    }
+    
+    // Nivel 6: Gestión de Tareas (List<string>)
+    public static void GestionTareas()
+    {
+        List<string> tareas = new List<string>();
+
+        while (true)
+        {
+            Console.WriteLine("\n----- GESTIÓN DE TAREAS -----");
+            Console.WriteLine(@"1. Agregar tarea
+    2. Ver tareas
+    3. Eliminar tarea
+    4. Salir");
+
+            string input = Console.ReadLine()!;
+            int opcion;
+
+            if (!int.TryParse(input, out opcion) || opcion < 1 || opcion > 4)
+            {
+                Console.WriteLine("Opción inválida.");
+                continue;
+            }
+
+            switch (opcion)
+            {
+                case 1:
+                    Console.WriteLine("Escribe la tarea:");
+                    string tarea = Console.ReadLine()!;
+
+                    if (!string.IsNullOrWhiteSpace(tarea))
+                    {
+                        tareas.Add(tarea);
+                        Console.WriteLine("Tarea agregada.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Tarea vacía no válida.");
+                    }
+                    break;
+
+                case 2:
+                    if (tareas.Count == 0)
+                    {
+                        Console.WriteLine("No hay tareas.");
+                        break;
+                    }
+
+                    Console.WriteLine("\n--- Lista de tareas ---");
+
+                    for (int i = 0; i < tareas.Count; i++)
+                    {
+                        Console.WriteLine($"{i}. {tareas[i]}");
+                    }
+                    break;
+
+                case 3:
+                    if (tareas.Count == 0)
+                    {
+                        Console.WriteLine("No hay tareas para eliminar.");
+                        break;
+                    }
+
+                    Console.WriteLine("\n--- Tareas ---");
+
+                    for (int i = 0; i < tareas.Count; i++)
+                    {
+                        Console.WriteLine($"{i}. {tareas[i]}");
+                    }
+
+                    Console.WriteLine("Ingrese el índice de la tarea a eliminar:");
+                    string inputIndex = Console.ReadLine()!;
+                    int index;
+
+                    if (int.TryParse(inputIndex, out index) && index >= 0 && index < tareas.Count)
+                    {
+                        tareas.RemoveAt(index);
+                        Console.WriteLine("Tarea eliminada.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Índice inválido.");
+                    }
+                    break;
+
+                case 4:
+                    return;
+            }
+        }
+    }
+    
+    // Nivel 7: Arreglos y Búsqueda
+    public static void ArreglosBusquedas()
+    {
+        List<string> ciudades = new List<string> { "Bogota", "Medellin", "Cali", "Barranquilla", "Cartagena" };
+
+        Console.WriteLine("¿Qué ciudad deseas buscar?");
+        string buscar = Console.ReadLine();
+
+        bool encontrado = false;
+
+        foreach (string tarea in ciudades)
+        {
+            if (tarea.ToLower() == buscar.ToLower())
+            {
+                Console.WriteLine("Ciudad encontrada ");
+                encontrado = true;
+                break;
+            }
+        }
+
+        if (!encontrado)
+        {
+            Console.WriteLine("No se encontró");
         }
     }
 }
