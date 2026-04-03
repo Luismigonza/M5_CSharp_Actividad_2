@@ -480,7 +480,7 @@ Vuelva a intentarlo: ");
         List<string> ciudades = new List<string> { "Bogota", "Medellin", "Cali", "Barranquilla", "Cartagena" };
 
         Console.WriteLine("¿Qué ciudad deseas buscar?");
-        string buscar = Console.ReadLine();
+        string buscar = Console.ReadLine()!;
 
         bool encontrado = false;
 
@@ -497,6 +497,118 @@ Vuelva a intentarlo: ");
         if (!encontrado)
         {
             Console.WriteLine("No se encontró");
+        }
+    }
+    
+    // Clase estudiantes para nivel 8
+    class Estudiante
+    {
+        public string Nombre { get; set; }
+        public int Edad { get; set; }
+
+        public Estudiante(string nombre, int edad)
+        {
+            Nombre = nombre;
+            Edad = edad;
+        }
+    }
+    
+    public static void GestionEstudiantes()
+    {
+        List<Estudiante> estudiantes = new List<Estudiante>();
+
+        while (true)
+        {
+            Console.WriteLine("\n----- GESTIÓN DE ESTUDIANTES -----");
+            Console.WriteLine(@"1. Registrar estudiante
+    2. Mostrar estudiantes
+    3. Eliminar estudiante
+    4. Salir");
+
+            string input = Console.ReadLine()!;
+            int opcion;
+
+            if (!int.TryParse(input, out opcion) || opcion < 1 || opcion > 4)
+            {
+                Console.WriteLine("Opción inválida.");
+                continue;
+            }
+
+            switch (opcion)
+            {
+                case 1:
+                    Console.WriteLine("Nombre del estudiante:");
+                    string nombre = Console.ReadLine()!;
+
+                    if (string.IsNullOrWhiteSpace(nombre))
+                    {
+                        Console.WriteLine("Nombre inválido.");
+                        break;
+                    }
+
+                    Console.WriteLine("Edad del estudiante:");
+                    string inputEdad = Console.ReadLine()!;
+                    int edad;
+
+                    if (!int.TryParse(inputEdad, out edad) || edad <= 0)
+                    {
+                        Console.WriteLine("Edad inválida.");
+                        break;
+                    }
+
+                    Estudiante nuevo = new Estudiante(nombre, edad);
+                    estudiantes.Add(nuevo);
+
+                    Console.WriteLine("Estudiante registrado.");
+                    break;
+
+                case 2:
+                    if (estudiantes.Count == 0)
+                    {
+                        Console.WriteLine("No hay estudiantes registrados.");
+                        break;
+                    }
+
+                    Console.WriteLine("\n--- Lista de estudiantes ---");
+
+                    for (int i = 0; i < estudiantes.Count; i++)
+                    {
+                        Console.WriteLine($"{i}. Nombre: {estudiantes[i].Nombre}, Edad: {estudiantes[i].Edad}");
+                    }
+                    break;
+
+                case 3:
+                    if (estudiantes.Count == 0)
+                    {
+                        Console.WriteLine("No hay estudiantes para eliminar.");
+                        break;
+                    }
+
+                    Console.WriteLine("\n--- Estudiantes ---");
+
+                    for (int i = 0; i < estudiantes.Count; i++)
+                    {
+                        Console.WriteLine($"{i}. Nombre: {estudiantes[i].Nombre}, Edad: {estudiantes[i].Edad}");
+                    }
+
+                    Console.WriteLine("Ingrese el índice del estudiante a eliminar:");
+                    string inputIndex = Console.ReadLine()!;
+                    int index;
+
+                    if (int.TryParse(inputIndex, out index) && index >= 0 && index < estudiantes.Count)
+                    {
+                        estudiantes.RemoveAt(index);
+                        Console.WriteLine("Estudiante eliminado.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Índice inválido.");
+                    }
+                    break;
+
+                case 4:
+                    return;
+            }
         }
     }
 }

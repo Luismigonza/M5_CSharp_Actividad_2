@@ -18,8 +18,7 @@ while (true)
 6. Nivel 6: Gestión de Tareas (Listas de cadenas)
 7. Nivel 7: Arreglos y Búsqueda
 8. Nivel 8: Programación Orientada a Objetos (Clases)
-9. Nivel 9: CRUD de Objetos (Listas de objetos)
-10. Salir");
+9. Salir");
     Console.WriteLine("\n");
     
     Console.WriteLine("Ingrese la opcion deseada:");
@@ -63,12 +62,12 @@ Vuelva a ingresar una opcion: ");
             LevelHelper.ArreglosBusquedas();
             continue;
         case 8:
+            LevelHelper.GestionEstudiantes();
             continue;
         case 9:
-            continue;
-        case 10:
             Console.WriteLine("¡Gracias por usar nuestra plataforma! hasta la proxima.");
             break;
+
     }
     
     break;
